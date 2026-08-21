@@ -15,6 +15,7 @@ export type Service = {
   tagline: string;
   bullets: string[];
   icon: LucideIcon;
+  image?: string;
 };
 
 export const services: Service[] = [
@@ -30,6 +31,7 @@ export const services: Service[] = [
       "Netzwerktechnik",
     ],
     icon: Zap,
+    image: "/images/services/elektroinstallation-hausquerschnitt.jpg",
   },
   {
     number: "02",
@@ -56,6 +58,7 @@ export const services: Service[] = [
       "Individuelle Lichtkonzepte",
     ],
     icon: Lightbulb,
+    image: "/images/services/lichtkonzept-infografik.jpg",
   },
   {
     number: "04",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "../ui/Container";
 import { Reveal } from "../ui/Reveal";
 import { siteConfig } from "@/lib/site-config";
@@ -21,6 +22,17 @@ export function About() {
               <br />
               <span className="text-accent">Lösungen.</span>
             </h2>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+              <Image
+                src="/images/about/buero.jpg"
+                alt="Arbeitsplatz für Planung und Beratung bei Elektrotechnik Prosy"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
         </div>
 

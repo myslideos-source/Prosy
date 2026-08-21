@@ -4,6 +4,7 @@ export type DemoProject = {
   title: string;
   scope: string;
   seed: number;
+  image?: string;
 };
 
 /**
@@ -24,6 +25,7 @@ export const demoProjects: DemoProject[] = [
     title: "Modernisierung Altbau-Installation",
     scope: "Neuverkabelung, neue Unterverteilung, Sicherheitscheck",
     seed: 2,
+    image: "/images/projects/altbau-sicherungskasten.jpg",
   },
   {
     id: "lichtkonzept",

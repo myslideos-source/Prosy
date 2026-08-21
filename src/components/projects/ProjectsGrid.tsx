@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Container } from "../ui/Container";
 import { SectionTitle } from "../ui/SectionTitle";
 import { Reveal } from "../ui/Reveal";
@@ -38,11 +39,21 @@ export function ProjectsGrid() {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <div
                   className={cn(
-                    "h-full w-full transition-transform duration-700 ease-out",
+                    "relative h-full w-full transition-transform duration-700 ease-out",
                     hovered === p.id && "scale-110"
                   )}
                 >
-                  <ProjectVisual seed={p.seed} />
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt={`${p.title} — ${p.scope}`}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <ProjectVisual seed={p.seed} />
+                  )}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-2 via-transparent to-transparent" />
                 <span className="absolute right-4 top-4 rounded-full bg-bg/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink-faint backdrop-blur">
