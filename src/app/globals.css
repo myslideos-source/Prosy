@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-bg: #090b0d;
+  --color-surface: #101316;
+  --color-surface-2: #171b1f;
+  --color-surface-3: #1d2227;
+  --color-border: #262b31;
+
+  /* Text */
+  --color-ink: #f4f5f6;
+  --color-ink-muted: #a6adb4;
+  --color-ink-faint: #6b7278;
+
+  /* Accent — Electric Lime */
+  --color-accent: #d9ff43;
+  --color-accent-dim: #a7c72f;
+  --color-accent-ink: #0b0d05;
+
+  --animate-pulse-slow: pulse-slow 3.5s ease-in-out infinite;
+  --animate-dash: dash 2.4s linear forwards;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Custom scrollbar — subtle, technical */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 0;
+  border: 2px solid var(--color-bg);
+}
+
+.wordmark-outline {
+  -webkit-text-stroke: 1px var(--color-border);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active a,
+  html.custom-cursor-active button {
+    cursor: none;
+  }
+}
